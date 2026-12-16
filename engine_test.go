@@ -31,6 +31,8 @@ func TestTransform(t *testing.T) {
 		{"URL", "https://example.com/一人 一人", "https://example.com/一人 ひとり"},
 		{"リンク先", "[一人](一人.md)", "[ひとり](一人.md)"},
 		{"ショートコード", "{{< daysimage 一人 >}}一人", "{{< daysimage 一人 >}}ひとり"},
+		{"ディレクティブ行", "@card /a/ 一人\n@message\n一人\n", "@card /a/ 一人\n@message\nひとり\n"},
+		{"行頭の@でも日本語は本文", "@山田で一人", "@山田でひとり"},
 	}
 	for _, c := range cases {
 		got, _ := r.Transform(c.in)

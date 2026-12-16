@@ -53,9 +53,11 @@ yure edit protect     # open the protected words
 !一人前,二人三脚
 ```
 
+Sample lists, taken from real use: [examples/](examples/)
+
 ## What is left alone
 
-Front matter, code fences, inline code, URLs, link targets, HTML tags and shortcodes. Longer matches win, and everything is replaced in a single pass. A source that starts with a numeral is skipped when it is part of a longer number (`1人` in `11人`).
+Front matter, code fences, inline code, URLs, link targets, HTML tags, shortcodes and directive lines that start with `@name` (such as `@youtube ID`). Longer matches win, and everything is replaced in a single pass. A source that starts with a numeral is skipped when it is part of a longer number (`1人` in `11人`).
 
 Only `.md` files are processed.
 

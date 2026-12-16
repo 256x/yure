@@ -135,7 +135,10 @@ func (r *Rules) dst(m string) (string, bool) {
 // 行内でも触らない領域: ショートコード・インラインコード・URL・リンク先・HTMLタグ。
 var skipRe = regexp.MustCompile("\\{\\{[<%].*?[>%]\\}\\}|`[^`\\n]*`|https?://[^\\s)>\\]]+|\\]\\([^)\\n]*\\)|<[^>\\n]+>")
 
-// Transform は本文を置換して返す。frontmatter・コードフェンス・skipRe領域は無変更。
+// @youtube ID のような、行頭 @英数字 のディレクティブ行。
+var directiveRe = regexp.MustCompile(`^@[A-Za-z][A-Za-z0-9_-]*(\s|$)`)
+
+// Transform は本文を置換して返す。frontmatter・コードフェンス・ディレクティブ行・skipRe領域は無変更。
 func (r *Rules) Transform(content string) (string, []Change) {
 	if r.re == nil {
 		return content, nil
@@ -172,6 +175,11 @@ func (r *Rules) Transform(content string) (string, []Change) {
 		}
 		if strings.HasPrefix(trim, "```") || strings.HasPrefix(trim, "~~~") {
 			fence = trim[:3]
+			out.WriteString(line)
+			continue
+		}
+
+		if directiveRe.MatchString(line) {
 			out.WriteString(line)
 			continue
 		}
