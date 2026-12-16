@@ -138,7 +138,7 @@ var skipRe = regexp.MustCompile("\\{\\{[<%].*?[>%]\\}\\}|`[^`\\n]*`|https?://[^\
 // @youtube ID のような、行頭 @英数字 のディレクティブ行。
 var directiveRe = regexp.MustCompile(`^@[A-Za-z][A-Za-z0-9_-]*(\s|$)`)
 
-// Transform は本文を置換して返す。frontmatter・コードフェンス・ディレクティブ行・skipRe領域は無変更。
+// Transform は本文を置換して返す。frontmatter・コードフェンス・ディレクティブ行・引用行・skipRe領域は無変更。
 func (r *Rules) Transform(content string) (string, []Change) {
 	if r.re == nil {
 		return content, nil
@@ -179,7 +179,8 @@ func (r *Rules) Transform(content string) (string, []Change) {
 			continue
 		}
 
-		if directiveRe.MatchString(line) {
+		// 引用行は他人の言葉なので触らない
+		if directiveRe.MatchString(line) || strings.HasPrefix(trim, ">") {
 			out.WriteString(line)
 			continue
 		}
