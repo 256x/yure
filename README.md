@@ -37,6 +37,22 @@ yure edit protect     # open the protected words
 
 `yure add` lists the text it would change, with the preceding characters, before it saves the rule. It refuses rules that conflict with existing ones (protected words, a different target, chains).
 
+## Before adding a rule
+
+The most important step is reading how a word is actually used before you register it. Replacement only sees characters, so it also hits places where the meaning differs.
+
+Check the list that `yure add` prints. Cases that really came up:
+
+| Rule you want | What it also hits | What to do |
+|---|---|---|
+| `分から → わから` | 30分から (from 30 minutes) | register longer forms: `分からな`, `分からん` |
+| `通り → とおり` | 大通り, street names | register phrases: `予定通り`, `思った通り` |
+| `当たり → あたり` | 当たり前, 大当たり | add them to the protected words |
+| `凄 → すご` | 凄まじい (read すさまじい) | register each inflected form |
+| `いったん → 一旦` | 行ったんだけど | do not register it |
+
+When in doubt, answer `n`. Reversing the direction of a rule sometimes solves it.
+
 ## Files
 
 `replace_list`: one rule per line, separated by `,` or `、`. The last word is the replacement. Lines starting with `#` are comments.
