@@ -1,0 +1,64 @@
+# yure
+
+A small CLI that fixes inconsistent Japanese spelling (表記ゆれ) across a directory of Markdown files.
+
+It shows what will change and asks before writing. Messages are in Japanese.
+
+[日本語](README.ja.md)
+
+## Install
+
+```sh
+go install github.com/256x/yure@latest
+```
+
+## Setup
+
+`~/.config/yure/config.toml`
+
+```toml
+dir     = "~/blog/content"         # target directory (required)
+backup  = "~/.local/share/yure"    # where originals are saved
+keep    = 5                        # backup generations (0 = unlimited)
+rules   = "replace_list"           # relative to this file
+protect = "protect_list"           # optional
+```
+
+## Usage
+
+```sh
+yure                  # preview, then replace after confirmation
+yure -n               # preview only
+yure -u               # also list sources with no hits
+yure add FROM... TO   # add a rule (the last word is the replacement)
+yure edit             # open the rules in $VISUAL / $EDITOR (default: nvim)
+yure edit protect     # open the protected words
+```
+
+`yure add` lists the text it would change, with the preceding characters, before it saves the rule. It refuses rules that conflict with existing ones (protected words, a different target, chains).
+
+## Files
+
+`replace_list`: one rule per line, separated by `,` or `、`. The last word is the replacement. Lines starting with `#` are comments.
+
+```
+# 漢字をひらく
+下さい,ください
+二人,2人,ふたり
+```
+
+`protect_list`: words that are never touched, each line starting with `!`.
+
+```
+!一人前,二人三脚
+```
+
+## What is left alone
+
+Front matter, code fences, inline code, URLs, link targets, HTML tags and shortcodes. Longer matches win, and everything is replaced in a single pass. A source that starts with a numeral is skipped when it is part of a longer number (`1人` in `11人`).
+
+Only `.md` files are processed.
+
+## License
+
+MIT
